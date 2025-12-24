@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ankita Kumari | Bioinformatics Analyst & Product Lead</title>
+  <meta name="description" content="Omics data analysis, bioinformatics SaaS product development, workflows/pipelines (Nextflow/WDL), and cloud computing (AWS) for genomics." />
+  <meta name="theme-color" content="#f6f7fb" />
+
+  <style>
+    :root{
+      /* Light, eye-pleasing palette */
+      --bg: #f6f7fb;
+      --bg2:#eef3ff;
+      --card:#ffffff;
+      --card2:#fbfcff;
+      --text:#0f172a;     /* slate-900 */
+      --muted:#475569;    /* slate-600 */
+      --line: rgba(15, 23, 42, .10);
+      --accent:#0ea5e9;   /* sky-500 */
+      --accent2:#6366f1;  /* indigo-500 */
+      --accent3:#14b8a6;  /* teal-500 */
+      --shadow: 0 12px 28px rgba(15,23,42,.10);
+      --radius: 18px;
+      --max: 1080px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      line-height:1.55;
+      background:
+        radial-gradient(900px 520px at 10% 0%, rgba(99,102,241,.14), transparent 55%),
+        radial-gradient(900px 520px at 90% 10%, rgba(14,165,233,.14), transparent 55%),
+        radial-gradient(900px 520px at 50% 100%, rgba(20,184,166,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg2), var(--bg));
+    }
+
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:10;
+      background: rgba(246,247,251,.75);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0; gap:14px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px}
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 5px rgba(14,165,233,.10);
+    }
+    .links{display:flex; gap:12px; flex-wrap:wrap; justify-content:flex-end}
+    .links a{
+      font-size:14px; color:var(--muted);
+      padding:8px 10px; border-radius:12px;
+      border:1px solid transparent;
+    }
+    .links a:hover{
+      color:var(--text);
+      border-color: var(--line);
+      background: rgba(15,23,42,.03);
+    }
+    .cta{
+      font-size:14px; font-weight:700;
+      padding:10px 14px; border-radius:14px;
+      background: linear-gradient(90deg, rgba(14,165,233,.14), rgba(99,102,241,.14));
+      border:1px solid rgba(14,165,233,.25);
+    }
+    .cta:hover{border-color: rgba(99,102,241,.35)}
+
+    /* LAYOUT */
+    header.hero{padding:54px 0 22px}
+    .hero-grid{
+      display:grid; grid-template-columns: 1.15fr .85fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){ .hero-grid{grid-template-columns:1fr} }
+
+    .card{
+      background: linear-gradient(180deg, var(--card2), var(--card));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-left{padding:28px}
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      font-size:13px; color:var(--muted);
+      padding:8px 12px; border-radius:999px;
+      background: rgba(15,23,42,.03);
+      border:1px solid var(--line);
+    }
+    h1{margin:14px 0 10px; font-size:44px; line-height:1.08; letter-spacing:-.6px}
+    @media (max-width: 520px){ h1{font-size:36px} }
+    .sub{color:var(--muted); font-size:16px; max-width: 70ch; margin:0 0 16px}
+
+    .hero-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 14px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(15,23,42,.02);
+      font-weight:700; font-size:14px;
+    }
+    .btn:hover{background: rgba(15,23,42,.04)}
+    .btn.primary{
+      border-color: rgba(99,102,241,.28);
+      background: linear-gradient(90deg, rgba(14,165,233,.14), rgba(99,102,241,.14));
+    }
+
+    .hero-right{padding:18px}
+    .mini{
+      padding:16px;
+      border-radius: 16px;
+      background: rgba(15,23,42,.02);
+      border:1px solid var(--line);
+      margin-bottom:12px;
+    }
+    .mini h3{margin:0 0 6px; font-size:14px}
+    .mini p{margin:0; color:var(--muted); font-size:13px}
+    .badge-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .badge{
+      font-size:12px; color: var(--muted);
+      padding:8px 10px; border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(15,23,42,.02);
+    }
+
+    section{padding:34px 0}
+    .section-title{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:14px}
+    .section-title h2{margin:0; font-size:22px; letter-spacing:-.2px}
+    .section-title p{margin:0; color:var(--muted); font-size:14px; max-width: 75ch}
+
+    .grid-4{display:grid; grid-template-columns: repeat(4, 1fr); gap:12px}
+    @media (max-width: 980px){ .grid-4{grid-template-columns: repeat(2, 1fr)} }
+    @media (max-width: 520px){ .grid-4{grid-template-columns: 1fr} }
+
+    .service{
+      padding:16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.92);
+      border:1px solid var(--line);
+      height:100%;
+    }
+    .service .icon{
+      width:36px; height:36px; border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(90deg, rgba(14,165,233,.16), rgba(99,102,241,.16));
+      border:1px solid rgba(14,165,233,.22);
+      margin-bottom:10px;
+      font-weight:900;
+      color:#0b1220;
+    }
+    .service h3{margin:0 0 8px; font-size:16px}
+    .service p{margin:0 0 10px; color:var(--muted); font-size:13.5px}
+    .service ul{margin:0; padding-left: 18px; color: var(--muted); font-size:13px}
+    .service li{margin: 6px 0}
+
+    .two{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    @media (max-width: 900px){ .two{grid-template-columns: 1fr} }
+    .block{padding:18px}
+
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px; border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(15,23,42,.02);
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .projects{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    @media (max-width: 900px){ .projects{grid-template-columns: 1fr} }
+    .proj{
+      padding:18px;
+      background: rgba(255,255,255,.92);
+      border:1px solid var(--line);
+      border-radius: 18px;
+    }
+    .proj h3{margin:0 0 6px; font-size:16px}
+    .proj p{margin:0 0 12px; color:var(--muted); font-size:13.5px}
+    .proj .meta{display:flex; flex-wrap:wrap; gap:8px}
+
+    /* Achievement line styling (small but visible) */
+    .ach{
+      display:inline-block;
+      margin-top:10px;
+      padding:8px 10px;
+      border-radius: 14px;
+      border:1px solid rgba(20,184,166,.28);
+      background: rgba(20,184,166,.06);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .ach b{font-weight:800}
+
+    .list{
+      margin:0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .list li{margin:8px 0}
+
+    .contact{
+      display:grid; grid-template-columns: 1.1fr .9fr; gap:12px;
+    }
+    @media (max-width: 900px){ .contact{grid-template-columns: 1fr} }
+
+    form{display:grid; gap:10px}
+    label{font-size:12px; color:var(--muted)}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(15,23,42,.02);
+      color: var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    textarea{min-height: 120px; resize: vertical}
+    input:focus, textarea:focus{border-color: rgba(99,102,241,.35)}
+    .note{font-size:12px; color:var(--muted); margin:0}
+
+    footer{
+      padding:20px 0 34px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      margin-top: 20px;
+    }
+    .foot{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between}
+    .social{display:flex; gap:10px; flex-wrap:wrap}
+    .social a{padding:8px 10px; border-radius: 12px; border:1px solid var(--line); background: rgba(15,23,42,.02); font-size:13px}
+    .social a:hover{background: rgba(15,23,42,.04)}
+    .tiny{font-size:12px}
+  </style>
+</head>
+
+<body>
+  <div class="nav">
+    <div class="wrap">
+      <div class="nav-inner">
+        <div class="brand">
+          <span class="dot"></span>
+          <span>Ankita Kumari</span>
+        </div>
+        <div class="links">
+          <a href="#services">Services</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact" class="cta">Book a call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="card hero-left">
+          <div class="kicker">
+            <span class="dot" style="width:8px;height:8px;box-shadow:none;"></span>
+            <span>Bioinformatics Analyst • Product Lead • Pipelines • Cloud</span>
+          </div>
+
+          <h1>Omics analysis and bioinformatics products that teams can actually run.</h1>
+
+          <p class="sub">
+            I work across genomics, transcriptomics, proteomics, and multi-omics with a strong focus on
+            reproducible workflows (Nextflow/WDL), clean reporting, and cloud execution (AWS).
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#contact">Start a project</a>
+            <a class="btn" href="#services">My services</a>
+            <!-- Replace these with your real links -->
+            <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="card hero-right">
+          <div class="mini">
+            <h3>Core tools</h3>
+            <p>Nextflow, WDL, Python/R, Docker/Conda, AWS (EC2, S3, Batch, Omics) and PostgreSQL.</p>
+            <div class="badge-row">
+              <span class="badge">Nextflow</span>
+              <span class="badge">WDL</span>
+              <span class="badge">AWS</span>
+              <span class="badge">Docker</span>
+              <span class="badge">Conda</span>
+              <span class="badge">PostgreSQL</span>
+            </div>
+          </div>
+
+          <div class="mini">
+            <h3>Based in</h3>
+            <p>Noida, India • Remote work worldwide</p>
+          </div>
+
+          <div class="mini">
+            <h3>Fast ways to work together</h3>
+            <p>Omics analysis package, pipeline automation, SaaS MVP, or AWS deployment + cost controls.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SERVICES (Option A: zero overlap) -->
+    <section id="services">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>Services</h2>
+            <p>Four focused services with clear outputs. Pick one, or combine them end-to-end.</p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="service">
+            <div class="icon">1</div>
+            <h3>Omics Analysis + Reporting</h3>
+            <p>From raw data to interpretable results and a final report.</p>
+            <ul>
+              <li>RNA-Seq (bulk, single-cell, spatial), WGS/Exome, microbiome, epigenetics</li>
+              <li>ART / Clinical genomics: PGT-A (aneuploidy/CNV), NIPT basics, QC interpretation</li>
+              <li>Deliverable: report (PDF/HTML) + plots/tables + results package</li>
+            </ul>
+          </div>
+
+          <div class="service">
+            <div class="icon">2</div>
+            <h3>Pipeline Automation (Nextflow/WDL)</h3>
+            <p>Turn analysis into a workflow your team can run repeatedly.</p>
+            <ul>
+              <li>Nextflow DSL2 modules and pipelines; WDL when needed</li>
+              <li>Docker/Conda environments, tests, versioning, failure recovery</li>
+              <li>Deliverable: pipeline repo + docs + example run outputs</li>
+            </ul>
+          </div>
+
+          <div class="service">
+            <div class="icon">3</div>
+            <h3>Bioinformatics SaaS / Portal (MVP)</h3>
+            <p>Build a sellable MVP: workflows, dashboards, roles, and reporting.</p>
+            <ul>
+              <li>Sample/project tracking, results viewer, report generator</li>
+              <li>Data model design for traceability (samples → runs → results → report)</li>
+              <li>Deliverable: working MVP + handover docs + deployment plan</li>
+            </ul>
+          </div>
+
+          <div class="service">
+            <div class="icon">4</div>
+            <h3>Cloud Deployment (AWS) + Cost Control</h3>
+            <p>Run pipelines/products reliably with logs, monitoring, and predictable costs.</p>
+            <ul>
+              <li>AWS: EC2, S3, Batch, ECR/ECS, Omics; region-aware deployment</li>
+              <li>Monitoring, run traceability, security basics, cost guardrails</li>
+              <li>Deliverable: architecture + infra notes + runbook</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="expertise">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>Expertise</h2>
+            <p>What I have shipped and supported across real NGS projects and platforms.</p>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="card block">
+            <h3 style="margin:0 0 10px; font-size:16px">Omics coverage</h3>
+            <ul class="list">
+              <li>RNA-Seq (single-cell, spatial, bulk), WGS (prokaryotes & eukaryotes), exome (SNP/CNV)</li>
+              <li>Metagenome (amplicon) & microbiome, small RNA analysis</li>
+              <li>Epigenetics: ChIP-Seq, ATAC-Seq, Cut&Run, Cut&Tag; multi-omics (RNA + ChIP-Seq)</li>
+              <li>ART / Clinical genomics: PGT-A (aneuploidy/CNV), NIPT basics, QC interpretation</li>
+            </ul>
+          </div>
+
+          <div class="card block">
+            <h3 style="margin:0 0 10px; font-size:16px">Toolbox</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:8px">
+              <span class="pill">Python</span>
+              <span class="pill">R</span>
+              <span class="pill">Bash</span>
+              <span class="pill">Nextflow</span>
+              <span class="pill">WDL</span>
+              <span class="pill">AWS</span>
+              <span class="pill">Docker</span>
+              <span class="pill">Conda</span>
+              <span class="pill">R Shiny</span>
+              <span class="pill">IGV</span>
+              <span class="pill">Git</span>
+              <span class="pill">PostgreSQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>Experience</h2>
+            <p>A quick scan of roles that match your services: analysis, pipelines, products, and cloud execution.</p>
+          </div>
+        </div>
+
+        <div class="projects">
+          <div class="proj">
+            <h3>Bioinformatics Product Lead (Remote) • Progenesis India</h3>
+            <p>
+              Lead product strategy and cross-functional execution end-to-end: roadmap, feature definition, and deployment.
+              <span class="ach"><b>Achievement:</b> Set up a cleaner software process so product delivery and development became more predictable and streamlined.</span>
+            </p>
+            <div class="meta">
+              <span class="pill">Product strategy</span>
+              <span class="pill">Roadmaps</span>
+              <span class="pill">Process</span>
+              <span class="pill">Delivery</span>
+            </div>
+          </div>
+
+          <div class="proj">
+            <h3>Senior Bioinformatics Scientist (Remote) • Basepair Inc (NYC)</h3>
+            <p>
+              Built and maintained genomics analysis pipelines for a platform, improved workflows, and supported users.
+              <span class="ach"><b>Achievement:</b> Dockerized key pipelines and converted workflows to Nextflow, making runs reproducible and easier to reuse across projects.</span>
+            </p>
+            <div class="meta">
+              <span class="pill">Pipelines</span>
+              <span class="pill">Nextflow</span>
+              <span class="pill">Docker</span>
+              <span class="pill">Platform</span>
+            </div>
+          </div>
+
+          <div class="proj">
+            <h3>Genome Analyst • Bionivid Technology (Bengaluru)</h3>
+            <p>
+              Large-scale genomics analysis, automation via scripting, and collaboration with wet lab teams.
+              <span class="ach"><b>Achievement:</b> Automated pipelines/workflows for repeat use, reducing manual effort and standardizing outputs for reporting.</span>
+            </p>
+            <div class="meta">
+              <span class="pill">NGS analysis</span>
+              <span class="pill">Automation</span>
+              <span class="pill">Linux</span>
+              <span class="pill">Reporting</span>
+            </div>
+          </div>
+
+          <div class="proj">
+            <h3>Training & knowledge transfer</h3>
+            <p>
+              Trained scientists and students on NGS high-throughput data analysis through hands-on workshops and sessions.
+              <span class="ach"><b>Achievement:</b> Trained 300+ learners and increased genomics awareness through college programs and practical training material.</span>
+            </p>
+            <div class="meta">
+              <span class="pill" style="border-color: rgba(20,184,166,.35); background: rgba(20,184,166,.08); color:#0f172a;">300+ trained</span>
+              <span class="pill">Workshops</span>
+              <span class="pill">Mentorship</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="note" style="margin-top:10px">
+          Tip: We can add a “Case Studies” section with 2–3 deep dives (problem → approach → output → impact).
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>Contact</h2>
+            <p>Send a short message. I will reply with a quick plan and next steps.</p>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="card block">
+            <form id="contactForm">
+              <div>
+                <label for="name">Name</label>
+                <input id="name" name="name" placeholder="Your name" required />
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+              <div>
+                <label for="message">Project details</label>
+                <textarea id="message" name="message" placeholder="Data type + sample count + outcome + timeline + where it should run (local/HPC/AWS)." required></textarea>
+              </div>
+
+              <button class="btn primary" type="submit">Send message</button>
+              <p class="note">
+                Or email me directly: <b>letsomics@gmail.com</b> • Phone: <b>+91 85277 94903</b>
+              </p>
+            </form>
+          </div>
+
+          <div class="card block">
+            <h3 style="margin:0 0 10px; font-size:16px">Quick links</h3>
+            <div class="social">
+              <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="#" onclick="copyEmail(); return false;">Copy email</a>
+            </div>
+
+            <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--line)">
+              <p style="margin:0 0 8px; color:var(--muted); font-size:13.5px">
+                What helps me quote fast:
+              </p>
+              <ul class="list" style="margin:0">
+                <li>Data type + sample count</li>
+                <li>Deliverable: report, pipeline, dashboard, MVP</li>
+                <li>Where to run: local/HPC/AWS + any constraints</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div class="tiny">© <span id="year"></span> Ankita Kumari • Noida, India</div>
+          <div class="tiny">Bioinformatics • Pipelines • Cloud • Products</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener("click", (e) => {
+        const href = a.getAttribute("href");
+        if (!href || href.length < 2) return;
+        const el = document.querySelector(href);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    });
+
+    // Contact form -> mailto
+    const CONTACT_EMAIL = "letsomics@gmail.com";
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      const subject = encodeURIComponent("Project inquiry from " + name);
+      const body = encodeURIComponent(
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n\n" +
+        "Project details:\n" + message + "\n"
+      );
+
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    function copyEmail(){
+      navigator.clipboard.writeText(CONTACT_EMAIL).then(() => {
+        alert("Email copied: " + CONTACT_EMAIL);
+      }).catch(() => {
+        alert("Copy failed. Email: " + CONTACT_EMAIL);
+      });
+    }
+  </script>
+</body>
+</html>
